@@ -58,16 +58,16 @@ export default function ServicesPage() {
                             </div>
                         </div>
                     </div>
-                    <div className="bg-zinc-900/50 p-8 rounded-lg border border-white/5 space-y-6">
+                    {/* <div className="bg-zinc-900/50 p-8 rounded-lg border border-white/5 space-y-6">
                         <h4 className="text-sm font-bold uppercase tracking-widest text-zinc-500">Tech Stack</h4>
                         <div className="flex flex-wrap gap-2">
-                            {["LlamaIndex", "LangChain", "Qdrant", "Postgres (pgvector)", "vLLM", "Docker"].map(tech => (
+                            {["Python", "LangChain", "Google Cloud", "Postgres (pgvector)", "vLLM", "Docker"].map(tech => (
                                 <span key={tech} className="px-3 py-1 bg-black border border-zinc-800 rounded text-xs text-zinc-400 font-mono">
                                     {tech}
                                 </span>
                             ))}
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
                 {/* Service 2: Internal Tools */}
@@ -184,7 +184,7 @@ export default function ServicesPage() {
                             </div>
                         </div>
                     </div>
-                    <div className="bg-zinc-900/50 p-8 rounded-lg border border-white/5 space-y-6">
+                    {/* <div className="bg-zinc-900/50 p-8 rounded-lg border border-white/5 space-y-6">
                         <h4 className="text-sm font-bold uppercase tracking-widest text-zinc-500">Tech Stack</h4>
                         <div className="flex flex-wrap gap-2">
                             {["OpenCV", "YOLOv8", "TensorRT", "CUDA", "Python", "C++"].map(tech => (
@@ -193,7 +193,7 @@ export default function ServicesPage() {
                                 </span>
                             ))}
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
             </section>

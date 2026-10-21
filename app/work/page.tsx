@@ -16,6 +16,7 @@ interface CaseStudyProps {
     build: string[]; // Array for bullet points if needed, or paragraphs
     buildIntro?: string; // Optional intro text for build
     buildOutro?: string; // Optional outro text for build
+    url?: string;
 }
 
 const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) => {
@@ -24,7 +25,20 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
             <div className="flex flex-col mb-12 gap-4 pb-8 border-b border-white/10">
                 <div className="space-y-4">
                     <span className="text-zinc-500 font-mono text-sm tracking-widest uppercase">0{number}</span>
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">{data.title}</h2>
+                    <div className="flex items-center gap-4 flex-wrap">
+                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">{data.title}</h2>
+                        {data.url && (
+                            <a
+                                href={data.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase px-3 py-1.5 rounded-full border border-white/20 text-zinc-300 hover:text-white hover:border-white/50 hover:bg-white/5 transition-all"
+                            >
+                                Live Product
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                        )}
+                    </div>
                     <p className="text-xl md:text-2xl text-zinc-400 font-light">{data.descriptor}</p>
                 </div>
             </div>
@@ -104,7 +118,7 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]"></span>
                             </span>
-                            Why This Was Hard
+                            How does this help?
                         </h3>
                         <p className="text-zinc-300 leading-relaxed text-xl font-light">
                             {data.difficulty}
@@ -118,6 +132,30 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
 
 export default function WorkPage() {
     const caseStudies = [
+        {
+            title: "Kibitzz",
+            descriptor: "AI-Powered Handwritten Chess Scoresheet Digitization, Stockfish Analysis & Automated Coaching",
+            url: "https://kibitzz.in/",
+            tech: ["Python", "Gemini", "YOLO", "MongoDB", "Flutter"],
+            metrics: [
+                { label: "OCR Accuracy", value: "98%", detail: "on handwritten tournament sheets" },
+                { label: "Digitization Speed", value: "<8s", detail: "to reconstruct a 40-move game" },
+                { label: "Games Analyzed", value: "500+", detail: "with Stockfish & AI coaching insights" },
+                { label: "Coaches & Academies", value: "20+", detail: "in active early access testing" }
+            ],
+            constraint: "Tournament chess players and coaches lose crucial learning opportunities because paper scoresheets stay forgotten in bags or require tedious, manual move-by-move re-entry into digital software.",
+            failureMode: "Traditional chess platforms require digital games, leaving handwritten scoresheets difficult to analyze. Manual transcription is tedious, and raw engine evaluations often lack actionable explanations.",
+            difficulty: "Kibitzz bridges over-the-board chess and digital analysis by converting handwritten scoresheets into validated games in under 8 seconds. It combines Stockfish analysis, AI-powered game insights, and progress tracking to help players understand critical moments, learn from mistakes, and improve over time.",
+            buildIntro: "Initializing Kibitzz vision & game validation pipeline...",
+            build: [
+                "Segmenting scoresheet grids and notation cells via custom-trained YOLO",
+                "Transcribing handwritten algebraic notation and shorthand using Gemini multimodal models",
+                "Validating ply legality and board state transitions against strict FIDE rule engines",
+                "Running automated Stockfish evaluations to surface turning points, blunders, and plain-English coaching insights",
+                "Syncing cross-platform game libraries and PGN exports via Flutter and MongoDB"
+            ],
+            buildOutro: "Game reconstructed. Stockfish depth 18 complete. Zero illegal moves."
+        },
         {
             title: "Veritas",
             descriptor: "Enterprise RAG Evaluation & Verification Framework for Production LLM Systems",

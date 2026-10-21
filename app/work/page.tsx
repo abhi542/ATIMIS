@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MetricCounter } from "@/components/work/MetricCounter";
-import { TechBadge } from "@/components/ui/TechBadge";
 
 interface CaseStudyProps {
     title: string;
     descriptor: string;
-    tech: string[];
+    tech?: string[];
     metrics: { label: string; value: string; detail: string }[];
     constraint: string;
     failureMode: string;
@@ -44,42 +43,31 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
             </div>
 
             <div className="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-24">
-                {/* Left Column: Tech & Metrics */}
-                <div className="space-y-12">
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-6">Tech Infrastructure</h3>
-                        <div className="flex flex-wrap gap-2">
-                            {data.tech.map((t, i) => (
-                                <TechBadge key={t} name={t} index={i} />
-                            ))}
-                        </div>
-                    </div>
+                {/* Left Column: Metrics */}
+                <div>
+                    <h3 className="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-8">Key Metrics</h3>
+                    <div className="grid grid-cols-1 gap-8">
+                        {data.metrics.map((m, i) => {
+                            // Determine color based on content keywords for a "senior dev" automated touch
+                            const isPositive = m.value.includes("+") || m.value.includes("↓") || m.value.includes("<") || m.label.includes("Accuracy") || m.label.includes("Score") || m.value.includes("100%");
+                            const isNegative = m.value.includes("↑") && m.label.includes("Error");
 
-                    <div>
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-8">Key Metrics</h3>
-                        <div className="grid grid-cols-1 gap-8">
-                            {data.metrics.map((m, i) => {
-                                // Determine color based on content keywords for a "senior dev" automated touch
-                                const isPositive = m.value.includes("+") || m.value.includes("↓") || m.value.includes("<") || m.label.includes("Accuracy") || m.label.includes("Score") || m.value.includes("100%");
-                                const isNegative = m.value.includes("↑") && m.label.includes("Error");
+                            const colorClass = isNegative ? "text-red-400" : isPositive ? "text-emerald-400" : "text-white";
+                            const borderClass = isNegative ? "border-red-400/50" : isPositive ? "border-emerald-400/50" : "border-white/10";
 
-                                const colorClass = isNegative ? "text-red-400" : isPositive ? "text-emerald-400" : "text-white";
-                                const borderClass = isNegative ? "border-red-400/50" : isPositive ? "border-emerald-400/50" : "border-white/10";
-
-                                return (
-                                    <div key={i} className={`flex flex-col border-l-4 pl-6 py-1 ${borderClass} transition-colors duration-500`}>
-                                        <span className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-2">{m.label}</span>
-                                        <div className="flex flex-col">
-                                            <MetricCounter
-                                                value={m.value}
-                                                className={`text-4xl md:text-5xl font-mono font-light tracking-tighter ${colorClass}`}
-                                            />
-                                            <span className="text-zinc-500 text-sm mt-1 leading-snug">{m.detail}</span>
-                                        </div>
+                            return (
+                                <div key={i} className={`flex flex-col border-l-4 pl-6 py-1 ${borderClass} transition-colors duration-500`}>
+                                    <span className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-2">{m.label}</span>
+                                    <div className="flex flex-col">
+                                        <MetricCounter
+                                            value={m.value}
+                                            className={`text-4xl md:text-5xl font-mono font-light tracking-tighter ${colorClass}`}
+                                        />
+                                        <span className="text-zinc-500 text-sm mt-1 leading-snug">{m.detail}</span>
                                     </div>
-                                );
-                            })}
-                        </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
 
@@ -134,7 +122,7 @@ export default function WorkPage() {
     const caseStudies = [
         {
             title: "Kibitzz",
-            descriptor: "AI-Powered Handwritten Chess Scoresheet Digitization, Stockfish Analysis & Automated Coaching",
+            descriptor: "AI-Powered Handwritten Chess Scoresheet Digitization, Analysis & Game Insights",
             url: "https://kibitzz.in/",
             tech: ["Python", "Gemini", "YOLO", "MongoDB", "Flutter"],
             metrics: [

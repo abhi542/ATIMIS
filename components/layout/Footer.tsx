@@ -34,7 +34,9 @@ export function Footer() {
                         <ul className="space-y-3 text-sm">
                             <li><Link href="/services" className="hover:text-white transition-colors">Our Services</Link></li>
                             <li><Link href="/work" className="hover:text-white transition-colors">Our Work</Link></li>
+                            <li><Link href="/rentrr" className="hover:text-white transition-colors">Rentrr</Link></li>
                             <li><Link href="/about" className="hover:text-white transition-colors">How We Engineer</Link></li>
+                            <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
 
@@ -42,8 +44,9 @@ export function Footer() {
                     <div>
                         <h4 className="text-white font-medium mb-6 text-sm">Legal</h4>
                         <ul className="space-y-3 text-sm">
-
-                            <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link></li>
+                            <li><Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link></li>
+                            <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                            <li><Link href="/refund-policy" className="hover:text-white transition-colors">Refund &amp; Cancellation</Link></li>
                         </ul>
                     </div>
                 </div>

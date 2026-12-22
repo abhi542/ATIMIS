@@ -46,8 +46,8 @@ export function MetricCounter({ value, className }: MetricCounterProps) {
         });
     }, [springValue, numberMatch]);
 
-    // If no number found, just return static text
-    if (!numberMatch) {
+    // If no number found or value is a range (e.g. "400–600m"), render static text
+    if (!numberMatch || value.includes("–") || value.includes("-")) {
         return <span className={className}>{value}</span>;
     }
 

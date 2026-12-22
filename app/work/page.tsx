@@ -16,6 +16,9 @@ interface CaseStudyProps {
     buildIntro?: string; // Optional intro text for build
     buildOutro?: string; // Optional outro text for build
     url?: string;
+    internalUrl?: string;
+    linkLabel?: string;
+    statusBadge?: string;
 }
 
 const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) => {
@@ -26,6 +29,11 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
                     <span className="text-zinc-500 font-mono text-sm tracking-widest uppercase">0{number}</span>
                     <div className="flex items-center gap-4 flex-wrap">
                         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">{data.title}</h2>
+                        {data.statusBadge && (
+                            <span className="inline-flex items-center text-xs font-mono tracking-wider uppercase px-3 py-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
+                                {data.statusBadge}
+                            </span>
+                        )}
                         {data.url && (
                             <a
                                 href={data.url}
@@ -33,9 +41,18 @@ const CaseStudy = ({ data, number }: { data: CaseStudyProps, number: string }) =
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase px-3 py-1.5 rounded-full border border-white/20 text-zinc-300 hover:text-white hover:border-white/50 hover:bg-white/5 transition-all"
                             >
-                                Live Product
+                                {data.linkLabel ?? "Live Product"}
                                 <ArrowUpRight className="w-3.5 h-3.5" />
                             </a>
+                        )}
+                        {data.internalUrl && (
+                            <Link
+                                href={data.internalUrl}
+                                className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase px-3 py-1.5 rounded-full border border-white/20 text-zinc-300 hover:text-white hover:border-white/50 hover:bg-white/5 transition-all"
+                            >
+                                {data.linkLabel ?? "Explore Product"}
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                            </Link>
                         )}
                     </div>
                     <p className="text-xl md:text-2xl text-zinc-400 font-light">{data.descriptor}</p>
@@ -143,6 +160,31 @@ export default function WorkPage() {
                 "Syncing cross-platform game libraries and PGN exports via Flutter and MongoDB"
             ],
             buildOutro: "Game reconstructed. Stockfish depth 18 complete. Zero illegal moves."
+        },
+        {
+            title: "Rentrr",
+            descriptor: "Peer-to-Peer Neighborhood Rental Marketplace for Everyday Gear & High-Value Equipment",
+            statusBadge: "Early Access",
+            internalUrl: "/rentrr",
+            linkLabel: "View Product & Pricing",
+            tech: ["Next.js", "Razorpay", "Geospatial Fuzzing", "Cloud Storage"],
+            metrics: [
+                { label: "Service Fee", value: "5%", detail: "transparent renter fee on bookings" },
+                { label: "Location Privacy", value: "400–600m", detail: "coordinate fuzzing until booking confirmed" },
+                { label: "Handover Verification", value: "4+ Photos", detail: "plus 4-digit pickup & return codes" },
+                { label: "Cancellation Policy", value: "24h Notice", detail: "full refund ≥24h before pickup" }
+            ],
+            constraint: "People frequently need cameras, lenses, power tools, camping gear, or electronics for short durations, but buying expensive equipment for occasional use is wasteful—while owners have idle gear sitting unused at home.",
+            failureMode: "Informal peer-to-peer lending fails due to lack of trust, no verified condition proof at pickup/return, privacy risks from sharing home addresses upfront, and messy cash/deposit handling.",
+            difficulty: "Rentrr connects verified neighbors to rent gear safely. Exact pickup addresses stay hidden behind 400–600m location fuzzing until a booking is confirmed, every pickup and return is logged with a 4-digit handover code and 4+ condition photos, high-value items (₹25,000+) enforce ID verification and refundable security deposits, and payments/refunds are processed securely via Razorpay.",
+            buildIntro: "Initializing Rentrr trust & handover engine...",
+            build: [
+                "Applying 400–600m coordinate fuzzing to hide exact pickup addresses prior to confirmation",
+                "Enforcing ID verification and refundable security deposits for items valued at ₹25,000+",
+                "Recording 4-digit pickup/return handover codes with 4+ timestamped condition photos",
+                "Processing INR bookings, 5% platform fees, deposits, and 5–7 day refunds via Razorpay"
+            ],
+            buildOutro: "Booking verified. Deposit protected. Handover audit log active."
         },
         {
             title: "Veritas",
